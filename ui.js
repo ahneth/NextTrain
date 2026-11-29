@@ -27,7 +27,6 @@
       stationSecondaryName: document.getElementById('stationSecondaryName'),
       favToggleBtn: document.getElementById('favToggleBtn'),
       favStarIcon: document.getElementById('favStarIcon'),
-      stationLinesRow: document.getElementById('stationLinesRow'),
       gpsLocateBtn: document.getElementById('gpsLocateBtn'),
       gpsLocateText: document.getElementById('gpsLocateText'),
       openPickerBtn: document.getElementById('openPickerBtn'),
@@ -39,7 +38,6 @@
       statusText: document.getElementById('statusText'),
       countdownText: document.getElementById('countdownText'),
       manualRefreshBtn: document.getElementById('manualRefreshBtn'),
-      refreshBtnText: document.getElementById('refreshBtnText'),
       refreshProgressFill: document.getElementById('refreshProgressFill'),
       schedulesWrap: document.getElementById('schedulesWrap'),
       appFooter: document.getElementById('appFooter'),
@@ -107,7 +105,6 @@
     els.gpsLocateText.textContent = t.nearestBtn;
     els.openPickerText.textContent = t.selectBtn;
     els.nearbyLabel.textContent = t.nearbyLabel;
-    els.refreshBtnText.textContent = t.refresh;
     els.modalTitle.textContent = t.modalTitle;
     els.stationSearchInput.placeholder = t.searchPlaceholder;
     els.appFooter.innerHTML = t.footerHtml;
@@ -148,13 +145,6 @@
       els.locationPill.textContent = t.manualBadge;
     }
 
-    els.stationLinesRow.innerHTML = st.lines.map(function (lineCode) {
-      const ln = MTRApp.LINES[lineCode];
-      return '<span class="line-pill" style="background:' + ln.color + '">' +
-        esc(MTRApp.getLineName(lineCode, state.lang)) +
-        '</span>';
-    }).join('');
-
     if (state.nearbyStations.length > 0) {
       els.nearbyStrip.classList.add('visible');
       els.nearbyChips.innerHTML = state.nearbyStations.map(function (item) {
@@ -191,16 +181,16 @@
 
     if (state.demoMode) {
       els.statusDot.className = 'status-dot demo';
-      els.statusText.textContent = t.demoUpdatedAt(state.lastUpdated || '--:--:--');
+      els.statusText.textContent = t.demoUpdatedAt(state.lastUpdated || '--:--');
     } else if (anyError) {
       els.statusDot.className = 'status-dot error';
       els.statusText.textContent = t.statusOffline;
     } else if (anyDelay) {
       els.statusDot.className = 'status-dot warn';
-      els.statusText.textContent = t.updatedAt(state.lastUpdated || '--:--:--');
+      els.statusText.textContent = t.updatedAt(state.lastUpdated || '--:--');
     } else {
       els.statusDot.className = 'status-dot';
-      els.statusText.textContent = t.updatedAt(state.lastUpdated || '--:--:--');
+      els.statusText.textContent = t.updatedAt(state.lastUpdated || '--:--');
     }
   };
 
@@ -228,15 +218,11 @@
         const firstCls = idx === 0 ? ' first-train' : '';
         return '<div class="train-row' + firstCls + '">' +
           '<div class="train-left">' +
-            '<div class="plat-badge" style="background:' + ln.color + '" aria-label="' + esc(t.platform(tr.plat)) + '">' + esc(tr.plat) + '</div>' +
-            '<div class="train-info">' +
-              '<div class="train-dest">' + esc(MTRApp.getStationName(tr.dest, state.lang)) + '</div>' +
-              '<div class="train-plat-sub">' + esc(t.platform(tr.plat)) + '</div>' +
-            '</div>' +
+            '<div class="plat-badge" style="background:' + ln.color + '" title="' + esc(t.platform(tr.plat)) + '" aria-label="' + esc(t.platform(tr.plat)) + '">' + esc(tr.plat) + '</div>' +
+            '<div class="train-dest">' + esc(MTRApp.getStationName(tr.dest, state.lang)) + '</div>' +
           '</div>' +
           '<div class="train-right">' +
             '<div class="eta-value' + arrivingCls + '">' + esc(formatEtaText(tr.minutes, t)) + '</div>' +
-            (tr.clock ? '<div class="eta-clock">' + esc(tr.clock) + '</div>' : '') +
           '</div>' +
         '</div>';
       }).join('') + '</div>';
@@ -260,9 +246,9 @@
     if (state.loading && Object.keys(state.schedules).length === 0) {
       els.schedulesWrap.innerHTML = st.lines.map(function () {
         return '<div class="skeleton-card">' +
-          '<div class="skel-line" style="width:40%;height:14px"></div>' +
-          '<div class="skel-line" style="width:100%;height:32px"></div>' +
-          '<div class="skel-line" style="width:100%;height:32px;margin-bottom:0"></div>' +
+          '<div class="skel-line" style="width:40%;height:12px"></div>' +
+          '<div class="skel-line" style="width:100%;height:24px"></div>' +
+          '<div class="skel-line" style="width:100%;height:24px;margin-bottom:0"></div>' +
         '</div>';
       }).join('');
       return;
@@ -275,9 +261,9 @@
       let contentHtml = '';
 
       if (!res) {
-        contentHtml = '<div class="empty-dir" style="margin:8px">' + esc(t.connecting) + '</div>';
+        contentHtml = '<div class="empty-dir" style="margin:6px">' + esc(t.connecting) + '</div>';
       } else if (!res.ok) {
-        contentHtml = '<div class="empty-dir" style="margin:8px">' + esc(t.apiError) + '</div>';
+        contentHtml = '<div class="empty-dir" style="margin:6px">' + esc(t.apiError) + '</div>';
       } else if (res.specialAlert) {
         contentHtml = '<div class="alert-box">' +
           '<div>' + esc(res.message || t.delayed) + '</div>' +
