@@ -218,8 +218,8 @@
         const firstCls = idx === 0 ? ' first-train' : '';
         return '<div class="train-row' + firstCls + '">' +
           '<div class="train-left">' +
-            '<div class="plat-badge" style="background:' + ln.color + '" title="' + esc(t.platform(tr.plat)) + '" aria-label="' + esc(t.platform(tr.plat)) + '">' + esc(tr.plat) + '</div>' +
-            '<div class="train-dest">' + esc(MTRApp.getStationName(tr.dest, state.lang)) + '</div>' +
+            '<div class="plat-badge" style="background:' + ln.color + ';color:' + (ln.textColor || '#ffffff') + '" title="' + esc(t.platform(tr.plat)) + '" aria-label="' + esc(t.platform(tr.plat)) + '">' + esc(tr.plat) + '</div>' +
+            '<div class="train-dest">' + esc(MTRApp.getStationName(tr.dest, state.lang)) + (tr.route === 'RAC' ? (state.lang === 'TC' ? ' (經馬場)' : ' (via RAC)') : '') + '</div>' +
           '</div>' +
           '<div class="train-right">' +
             '<div class="eta-value' + arrivingCls + '">' + esc(formatEtaText(tr.minutes, t)) + '</div>' +
@@ -282,7 +282,7 @@
       }
 
       return '<article class="line-card" data-line="' + lineCode + '">' +
-        '<div class="line-card-header" style="background:' + ln.color + '">' +
+        '<div class="line-card-header" style="background:' + ln.color + ';color:' + (ln.textColor || '#ffffff') + '">' +
           '<div class="line-card-title">' +
             '<span class="line-code-chip">' + lineCode + '</span>' +
             '<span>' + esc(MTRApp.getLineName(lineCode, state.lang)) + '</span>' +

@@ -1,7 +1,8 @@
-# MTR Next Train (v1.2.3 · Build 20261129_2232)
+# MTR Next Train (v1.3.0 · Build 20261129_2241)
 
-Minimalistic zero-scroll mobile 1-pager for Hong Kong MTR real-time train arrivals (DATA.GOV.HK Open Data), featuring Icon #1 (Sky Blue Transit) and a flat single-folder layout for effortless GitHub Pages deployment.
+Minimalistic mobile 1-pager for **all 10 Hong Kong MTR heavy rail lines (97 stations)** using the official DATA.GOV.HK Open Data API (`rt.data.gov.hk/v1/transport/mtr/getSchedule.php`), featuring Icon #1 (Sky Blue Transit) and a flat single-folder layout for effortless GitHub Pages deployment.
 
-## Files (All in Root Folder)
-- `index.html`, `styles.css`, `data.js`, `i18n.js`, `geo.js`, `api.js`, `ui.js`, `app.js`
-- `favicon.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `manifest.webmanifest`
+## Supported Lines (All 10)
+- `KTL` Kwun Tong Line 觀塘綫 · `TWL` Tsuen Wan Line 荃灣綫 · `ISL` Island Line 港島綫
+- `SIL` South Island Line 南港島綫 · `TKL` Tseung Kwan O Line 將軍澳綫 · `TCL` Tung Chung Line 東涌綫
+- `EAL` East Rail Line 東鐵綫 · `TML` Tuen Ma Line 屯馬綫 · `AEL` Airport Express 機場快綫 · `DRL` Disneyland Resort Line 迪士尼綫

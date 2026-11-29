@@ -44,7 +44,7 @@
       tryDemo: 'Demo Preview',
       exitDemo: 'Go Live',
       demoBanner: 'Showing simulated MTR arrival times. Tap "Go Live" to fetch real-time DATA.GOV.HK data.',
-      footerHtml: 'Open data: <a href="https://data.gov.hk/en-data/dataset/mtr-data2-nexttrain-data" target="_blank" rel="noopener noreferrer">DATA.GOV.HK</a> · Auto-updates every 30s · v1.2.3 (20261129_2232)'
+      footerHtml: 'Open data: <a href="https://data.gov.hk/en-data/dataset/mtr-data2-nexttrain-data" target="_blank" rel="noopener noreferrer">DATA.GOV.HK</a> · Auto-updates every 30s · v1.3.0 (20261129_2241)'
     },
     TC: {
       title: '港鐵實時到站',
@@ -87,7 +87,7 @@
       tryDemo: '模擬預覽',
       exitDemo: '返回實時',
       demoBanner: '現正顯示模擬港鐵到站時間，點擊「返回實時」即可讀取 DATA.GOV.HK 即時數據。',
-      footerHtml: '開放數據：<a href="https://data.gov.hk/tc-data/dataset/mtr-data2-nexttrain-data" target="_blank" rel="noopener noreferrer">香港政府資料一線通 (DATA.GOV.HK)</a> · 每 30 秒自動更新 · v1.2.3 (20261129_2232)'
+      footerHtml: '開放數據：<a href="https://data.gov.hk/tc-data/dataset/mtr-data2-nexttrain-data" target="_blank" rel="noopener noreferrer">香港政府資料一線通 (DATA.GOV.HK)</a> · 每 30 秒自動更新 · v1.3.0 (20261129_2241)'
     }
   };
 

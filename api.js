@@ -62,6 +62,7 @@
             plat: item.plat ? String(item.plat) : '-',
             minutes: MTRApp.computeMinutes(item, currTime),
             clock: MTRApp.extractClockHHMM(item.time),
+            route: item.route ? String(item.route).toUpperCase() : '',
             seq: parseInt(item.seq, 10) || 0
           };
         });
