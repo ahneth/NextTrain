@@ -223,6 +223,7 @@
           '</div>' +
           '<div class="train-right">' +
             '<div class="eta-value' + arrivingCls + '">' + esc(formatEtaText(tr.minutes, t)) + '</div>' +
+            (tr.clock ? '<div class="eta-clock">' + esc(tr.clock) + '</div>' : '') +
           '</div>' +
         '</div>';
       }).join('') + '</div>';

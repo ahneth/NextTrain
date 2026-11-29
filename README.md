@@ -1,4 +1,4 @@
-# MTR Next Train (v1.2.2 · Build 20261129_1541)
+# MTR Next Train (v1.2.3 · Build 20261129_2232)
 
 Minimalistic zero-scroll mobile 1-pager for Hong Kong MTR real-time train arrivals (DATA.GOV.HK Open Data), featuring Icon #1 (Sky Blue Transit) and a flat single-folder layout for effortless GitHub Pages deployment.
 

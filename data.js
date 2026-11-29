@@ -2,8 +2,8 @@
   'use strict';
   const MTRApp = global.MTRApp = global.MTRApp || {};
 
-  MTRApp.VERSION = 'v1.2.2';
-  MTRApp.BUILD = '20261129_1541';
+  MTRApp.VERSION = 'v1.2.3';
+  MTRApp.BUILD = '20261129_2232';
   MTRApp.API_BASE = 'https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php';
   MTRApp.REFRESH_SECONDS = 30;
 
