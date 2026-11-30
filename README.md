@@ -1,4 +1,4 @@
-# MTR Next Train (v1.3.0 · Build 20261129_2241)
+# MTR Next Train (v1.3.1 · Build 20261130_0823)
 
 Minimalistic mobile 1-pager for **all 10 Hong Kong MTR heavy rail lines (97 stations)** using the official DATA.GOV.HK Open Data API (`rt.data.gov.hk/v1/transport/mtr/getSchedule.php`), featuring Icon #1 (Sky Blue Transit) and a flat single-folder layout for effortless GitHub Pages deployment.
 

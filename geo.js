@@ -33,22 +33,40 @@
     return typeof limit === 'number' ? list.slice(0, limit) : list;
   };
 
-  // Two-stage GPS request: high accuracy first, automatic low-accuracy (Wi-Fi/cell) fallback on timeout/unavailable
-  MTRApp.requestPosition = function (onSuccess, onError) {
+  // Fast-first GPS: network/Wi-Fi fix first (sub-second), fallback to high-accuracy GPS on timeout/unavailable,
+  // and optional silent high-accuracy refinement if top 2 stations are within 300m of each other.
+  MTRApp.requestPosition = function (onSuccess, onError, onRefine) {
     if (!navigator.geolocation) {
       onError({ code: 0, message: 'Geolocation unsupported' });
       return;
     }
+
+    function handleFastSuccess(pos) {
+      onSuccess(pos);
+      if (typeof onRefine === 'function') {
+        const top2 = MTRApp.findNearestStations(pos.coords.latitude, pos.coords.longitude, 2);
+        if (top2.length === 2 && (top2[1].distanceKm - top2[0].distanceKm) <= 0.3) {
+          try {
+            navigator.geolocation.getCurrentPosition(
+              function (refinedPos) { onRefine(refinedPos, top2[0].code); },
+              function () { /* Ignore silent refinement failure */ },
+              { enableHighAccuracy: true, timeout: 6000, maximumAge: 30000 }
+            );
+          } catch (e) { /* Ignore */ }
+        }
+      }
+    }
+
     try {
       navigator.geolocation.getCurrentPosition(
-        onSuccess,
+        handleFastSuccess,
         function (err) {
           if (err && (err.code === 2 || err.code === 3)) {
             try {
               navigator.geolocation.getCurrentPosition(
                 onSuccess,
                 onError,
-                { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+                { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
               );
             } catch (e2) {
               onError(e2);
@@ -57,7 +75,7 @@
             onError(err);
           }
         },
-        { enableHighAccuracy: true, timeout: 6000, maximumAge: 60000 }
+        { enableHighAccuracy: false, timeout: 3000, maximumAge: 180000 }
       );
     } catch (e) {
       onError(e);

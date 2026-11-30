@@ -190,7 +190,14 @@
         els.gpsLocateText.textContent = MTRApp.I18N[state.lang].nearestBtn;
         MTRApp.applyCoordinates(pos.coords.latitude, pos.coords.longitude, false);
       },
-      handleGpsFailure
+      handleGpsFailure,
+      function (refinedPos, prevNearestCode) {
+        if (MTRApp.state.selectionSource !== 'gps' || MTRApp.state.stationCode !== prevNearestCode) return;
+        const refinedTop = MTRApp.findNearestStations(refinedPos.coords.latitude, refinedPos.coords.longitude, 1);
+        if (refinedTop.length > 0 && refinedTop[0].code !== prevNearestCode) {
+          MTRApp.applyCoordinates(refinedPos.coords.latitude, refinedPos.coords.longitude, false);
+        }
+      }
     );
   };
 
